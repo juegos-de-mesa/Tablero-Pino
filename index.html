@@ -2198,7 +2198,7 @@ async function poll(){ if(!room)return;
 function showErr(e){let t=document.getElementById("errBox");if(!t){t=document.createElement("div");t.id="errBox";t.style.cssText="position:fixed;left:6px;right:6px;bottom:6px;z-index:120;background:#8f0a1e;color:#fff;font-size:12px;padding:6px 8px;border-radius:8px;pointer-events:none;opacity:.92";document.body.appendChild(t)}
   t.textContent="⚠ Error: "+(e&&e.message||e);clearTimeout(t._h);t._h=setTimeout(()=>t.remove(),9000)}
 window.addEventListener("error",ev=>showErr(ev.message));
-(function(){const v=document.createElement("div");v.textContent="v45-elfo-mic";v.style.cssText="position:fixed;right:6px;bottom:3px;z-index:3;font-size:10px;color:#fff;opacity:.35;pointer-events:none";document.body.appendChild(v)})();
+(function(){const v=document.createElement("div");v.textContent="v46-ctl";v.style.cssText="position:fixed;right:6px;bottom:3px;z-index:3;font-size:10px;color:#fff;opacity:.35;pointer-events:none";document.body.appendChild(v)})();
 
 /* ===== PANTALLAS ===== */
 const app=document.getElementById("app");
@@ -4134,27 +4134,5 @@ function start(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 
-</script>
-
-<script id="ctlDiag">
-/* DIAGNÓSTICO del permiso del moderador (v-diag1): muestra en cada celular qué está recibiendo.
-   Solo lee variables; no cambia el juego. Se puede borrar este bloque cuando ya funcione. */
-(function(){
-  var d=document.createElement("div");
-  d.style.cssText="position:fixed;right:6px;top:calc(6px + env(safe-area-inset-top,0px));z-index:999;background:rgba(0,0,0,.72);color:#fff;font:11px/1.3 monospace;padding:4px 7px;border-radius:8px;pointer-events:none;max-width:60vw";
-  document.body.appendChild(d);
-  setInterval(function(){
-    try{
-      if(typeof room==="undefined"||!room||!S||!S.estado){d.style.display="none";return}
-      d.style.display="block";
-      var E=S.estado,nc=(typeof noCtl!=="undefined"&&noCtl);
-      var activo=(E.ctl===true&&!nc);
-      var dados=!activo?"LIBRES":(E.hab?"HABILITADOS":"BLOQUEADOS");
-      d.style.background=activo?"rgba(120,20,20,.85)":"rgba(0,0,0,.72)";
-      d.innerHTML="v-diag1 · "+(role||"?")+"<br>control: "+(activo?"ACTIVO 🔒":"APAGADO 🔓")+"<br>dados: "+dados
-        +"<br>ctl="+E.ctl+" hab="+(E.hab===true)+" lee="+(E.lee===true)+(nc?"<br>⚠ noCtl=TRUE (este cel ignora el control)":"");
-    }catch(e){}
-  },600);
-})();
 </script>
 </body></html>
